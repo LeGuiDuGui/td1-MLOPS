@@ -1,0 +1,24 @@
+name: TP1
+
+# On dit au robot : "Agis quand une Pull Request est créée"
+on:
+  pull_request:
+    types: [opened]
+
+jobs:
+  salutation:
+    runs-on: ubuntu-latest # On utilise un ordinateur Linux chez GitHub
+    steps:
+      - name: Dire bonjour dans les logs
+        run: echo "Le TP1 est en cours de test !"
+
+      - name: Poster un commentaire automatique
+        uses: actions/github-script@v6
+        with:
+          script: |
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: 'Bravo ! Ton premier workflow GitHub Actions (MLOps) a fonctionné. 🚀'
+            })
